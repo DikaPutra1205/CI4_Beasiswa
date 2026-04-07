@@ -1,0 +1,298 @@
+/* =========================================================================
+   Grand Architectural & Luxury Design System
+   "Less is More"
+========================================================================= */
+
+:root {
+  /* Ultra-Luxury Minimalist Theme */
+  --bg-body: #FAFAFA;         /* Crisp Gallery White */
+  --bg-sidebar: #FFFFFF;      /* Pure white for sidebar */
+  --bg-card: #FFFFFF;         /* Pure white for cards */
+  --text-primary: #111111;    /* Deep Charcoal / Near Black */
+  --text-secondary: #777777;  /* High-end Gray */
+  --border-color: #E2E2E2;    /* Very sharp, thin border */
+  
+  --primary-color: #B89A53;   /* Muted, classic Champagne Gold */
+  --secondary-color: #A38644; /* Darker Gold for interaction */
+  --accent-color: #000000;    /* Absolute Black */
+  
+  --box-shadow-light: none;   /* No childish thick shadows */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Headings use Playfair Display for grandeur */
+h1, h2, h3, h4, h5, h6, .brand-text {
+  font-family: 'Playfair Display', serif;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Base Layout Fixes */
+.wrapper {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+  min-height: 100vh;
+}
+
+#content {
+  width: 100%;
+  min-height: 100vh;
+  flex: 1;
+  overflow-x: hidden;
+  background-color: var(--bg-body);
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================================================
+   App Card Component
+========================================================================= */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 0px; /* Sharp architectural corners */
+  box-shadow: none;
+  transition: border-color 0.4s ease;
+  position: relative;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background-color: var(--primary-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--text-primary);
+}
+
+.glass-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* =========================================================================
+   Sidebar Navigation
+========================================================================= */
+#sidebar {
+  min-width: 250px;
+  max-width: 250px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  color: var(--text-primary);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#sidebar.active {
+  margin-left: -250px;
+}
+
+.sidebar-header {
+  padding: 30px 24px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.sidebar-header h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.sidebar-header h3 b {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+#sidebar ul p {
+  color: var(--text-secondary);
+  padding: 24px 24px 8px 24px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin: 0;
+}
+
+#sidebar ul li a {
+  padding: 14px 24px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.3s, background-color 0.3s;
+  position: relative;
+  border-left: 3px solid transparent;
+}
+
+#sidebar ul li.active > a,
+#sidebar ul li a:hover {
+  color: var(--text-primary);
+  background-color: #FAFAFA;
+  border-left-color: var(--primary-color);
+}
+
+#sidebar ul li.active > a i {
+  color: var(--primary-color);
+}
+
+/* =========================================================================
+   Topbar
+========================================================================= */
+.topbar {
+  background: var(--bg-sidebar);
+  padding: 16px 30px;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+/* =========================================================================
+   Badges, Forms, Buttons, & Tables (Luxury Minimal)
+========================================================================= */
+.table-glass {
+  width: 100%;
+}
+.table-glass th {
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--text-primary);
+  padding: 16px;
+}
+.table-glass td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+.table-hover tbody tr:hover td {
+  background-color: var(--bg-body);
+}
+
+/* Sharp Badges */
+.badge {
+  padding: 0.5em 0.8em;
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  border-radius: 0; /* Sharp */
+  text-transform: uppercase;
+}
+.bg-success { background: #FFFFFF !important; color: #1E663B !important; border: 1px solid #1E663B; }
+.bg-danger { background: #FFFFFF !important; color: #9B1C1C !important; border: 1px solid #9B1C1C; }
+.bg-warning { background: #FFFFFF !important; color: #9A5B13 !important; border: 1px solid #9A5B13; }
+.bg-primary { background: #FFFFFF !important; color: var(--primary-color) !important; border: 1px solid var(--primary-color); }
+
+/* Forms */
+.form-control-glass, .form-control {
+  background-color: #FAFAFA;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 0;
+  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.3s ease;
+}
+.form-control-glass:focus, .form-control:focus {
+  background-color: #FFFFFF;
+  border-color: var(--text-primary);
+  box-shadow: none;
+  outline: none;
+}
+
+/* Buttons */
+.btn-gradient-primary, .btn-primary {
+  background: var(--text-primary);
+  color: #FFFFFF;
+  border: 1px solid var(--text-primary);
+  border-radius: 0;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.75rem 2rem;
+  transition: all 0.3s ease;
+  box-shadow: none;
+}
+.btn-gradient-primary:hover, .btn-primary:hover {
+  background: #FFFFFF;
+  color: var(--text-primary);
+}
+
+/* Secondary Button - Gold */
+.btn-secondary {
+  background: transparent;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 0;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.75rem 2rem;
+  transition: all 0.3s ease;
+}
+.btn-secondary:hover {
+  background: var(--primary-color);
+  color: #FFFFFF;
+}
+
+/* Spinners */
+.spinner-saw {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--text-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { 
+  100% { transform: rotate(360deg); } 
+}
+
+/* Utility Hooks */
+.text-primary {
+  color: var(--primary-color) !important;
+}
+
+.card {
+  border: 1px solid var(--border-color);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.text-muted {
+  color: var(--text-secondary) !important;
+}
