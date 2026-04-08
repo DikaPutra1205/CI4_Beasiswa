@@ -40,6 +40,9 @@ class MahasiswaController extends BaseController
 
     public function store()
     {
+        // LOGIKA VALIDASI SIMPAN DATA KEAMANAN SERVER:
+        // Sistem memanggil 'rules' (syarat) validasi (misal: NIM tak boleh sama, form diwajibkan angka).
+        // Jika form isian tidak lolos aturan, server secara paksa menolak menyimpan agar database tidak rusak/error.
         // Get validation rules from model
         $rules = config('Validation')->getRuleGroup('mahasiswa') ?? [];
         // If not defined in Config\Validation, fallback to model's properties (CI4 standard behavior)
@@ -98,6 +101,9 @@ class MahasiswaController extends BaseController
             'prestasi'             => $this->request->getPost('prestasi'),
         ]);
 
+        // LOGIKA RESET KALKULASI PADA SAAT UPDATE:
+        // Sangat Penting! Jika profil / data krusial mahasiswa diedit, pastinya hasil perhitungan sebelumnya sudah tidak akurat.
+        // Maka dari itu, skrip memanggil `clearAll()` untuk menyapu bersih hasil yang lama, memaksa hitung ulang.
         // Nullify hasil perhitungan if data is updated as it might change the ranking result
         $hasilModel = new HasilModel();
         $hasilModel->clearAll();

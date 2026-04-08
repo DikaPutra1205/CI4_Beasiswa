@@ -14,18 +14,27 @@ class HasilModel extends Model
 
     /**
      * Get ranking list joined with mahasiswa data.
+     * FUNGSI PENTING: Menarik seluruh data tabel hasil dan digabungkan (JOIN) 
+     * dengan identitas mahasiswa. Data secara otomatis diurutkan (ASC) berdasarkan ranking.
      */
-    public function getRanking(): array
+    public function getRanking($limit = null): array
     {
-        return $this->db->table($this->table . ' h')
+        $builder = $this->db->table($this->table . ' h')
             ->select('h.*, m.nama, m.nim, m.ipk, m.penghasilan_orangtua, m.jumlah_tanggungan, m.prestasi')
             ->join('mahasiswa m', 'm.id = h.mahasiswa_id')
-            ->orderBy('h.ranking', 'ASC')
-            ->get()->getResultArray();
+            ->orderBy('h.ranking', 'ASC');
+            
+        if ($limit !== null) {
+            $builder->limit($limit);
+        }
+        
+        return $builder->get()->getResultArray();
     }
 
     /**
      * Get detail hasil for one mahasiswa, with penilaian breakdown.
+     * FUNGSI PENTING: Digunakan untuk mengambil riwayat / jejak (Trace) kalkulasi
+     * metode SAW secara rinci untuk satu mahasiswa berdasarkan ID-nya.
      */
     public function getDetailByMahasiswa(int $mahasiswaId): array
     {
@@ -50,6 +59,8 @@ class HasilModel extends Model
 
     /**
      * Clear all hasil before recalculation.
+     * FUNGSI PENTING: Dijalankan persis SEBELUM sistem melakukan perhitungan SAW baru.
+     * Ini bertugas mengosongkan / me-reset (truncate) tabel hasil yang lama.
      */
     public function clearAll(): void
     {
@@ -58,6 +69,8 @@ class HasilModel extends Model
 
     /**
      * Bulk insert hasil.
+     * FUNGSI PENTING: Menyimpan banyak baris (batch) data hasil akhir SAW sekaligus ke database
+     * dalam satu kali eksekusi, menjadikannya jauh lebih efisien untuk jumlah pelamar yang besar.
      */
     public function insertBatchHasil(array $data): void
     {

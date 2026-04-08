@@ -1,6 +1,6 @@
 <nav id="sidebar">
     <div class="sidebar-header">
-        <h3><i class="fas fa-cube me-2"></i> SPK <b>SAW</b></h3>
+        <h3>AEQUI<b>TAS</b></h3>
     </div>
 
     <ul class="list-unstyled components mt-2">
@@ -36,10 +36,12 @@
         </li>
     </ul>
 
-    <div class="mt-auto p-4 mb-2">
-        <div class="p-3 text-center rounded-0" style="background-color: var(--bg-body); border: 1px solid var(--border-color);">
-            <div class="small text-uppercase mb-1" style="font-weight: 700; letter-spacing: 0.1em; color: var(--primary-color);">Corporate Plan</div>
-            <div class="small fw-semibold" style="font-size: 0.65rem; color: var(--text-secondary); letter-spacing: 0.05em; text-transform: uppercase;">v1.0.2 Stable</div>
+    <div class="sidebar-footer">
+    <div class="version-pill">
+        <div>
+            <div class="version-text">Corporate Plan</div>
+            <div class="version-sub">v1.0.2 · Stable</div>
         </div>
     </div>
+</div>
 </nav>

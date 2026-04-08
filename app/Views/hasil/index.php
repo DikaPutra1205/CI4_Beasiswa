@@ -54,7 +54,7 @@
     <div class="col-12">
         <div class="glass-card mb-4 overflow-hidden">
             <div class="p-4 border-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3" style="border-color: var(--border-color) !important;">
-        <h5 class="mb-0 fw-bold text-primary"><i class="fas fa-trophy me-2 text-warning"></i> Hasil Akhir (Perankingan)</h5>
+        <h5 class="mb-0 fw-bold brand-text"><i class="fas fa-award me-2" style="color: var(--gold);"></i> Hasil Akhir (Perankingan)</h5>
         
         <div class="d-flex flex-wrap gap-2">
             <button class="btn btn-outline-secondary shadow-none" data-bs-toggle="modal" data-bs-target="#settingsModal">
@@ -137,9 +137,9 @@
                             </td>
                             <td class="align-middle text-center">
                                 <?php if ($isLolos): ?>
-                                    <span class="badge bg-success bg-opacity-10 text-success border border-success fw-bold px-3 py-2 rounded-pill"><i class="fas fa-check-circle me-1"></i> LOLOS</span>
+                                    <span class="status-lolos"><i class="fas fa-check me-1"></i> LOLOS</span>
                                 <?php else: ?>
-                                    <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary fw-medium px-3 py-2 rounded-pill">TIDAK LOLOS</span>
+                                    <span class="status-not"><i class="fas fa-minus me-1"></i> TIDAK LOLOS</span>
                                 <?php endif; ?>
                             </td>
                         </tr>

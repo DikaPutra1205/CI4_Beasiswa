@@ -11,10 +11,16 @@
             
             <div class="p-4">
                 <form action="<?= base_url('mahasiswa/store') ?>" method="POST">
+                    <!-- PROTEKSI KEAMANAN (CSRF): -->
+                    <!-- CodeIgniter 4 mensyaratkan token ini untuk keamanan. Melindungi pengiriman POST -->
+                    <!-- dari serangan Cross-Site Request Forgery (Manipulasi diluar form aplikasi). -->
                     <?= csrf_field() ?>
 
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
+                            <!-- MENAMPILKAN NILAI LAMA DAN VALIDASI ERROR: -->
+                            <!-- old('nim') digunakan agar jika gagal simpan, maka tulisan yg sudah diketik pengguna tidak terhapus. -->
+                            <!-- is-invalid dan session('errors.nim') ditarik dari fungsi server-side validation di Controller. -->
                             <label class="form-label fw-semibold text-muted small">NIM <span class="text-danger">*</span></label>
                             <input type="text" name="nim" class="form-control form-control-glass <?= session('errors.nim') ? 'is-invalid' : '' ?>" value="<?= old('nim') ?>" required>
                             <?php if(session('errors.nim')): ?>

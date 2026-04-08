@@ -27,7 +27,9 @@ class PenilaianModel extends Model
 
     /**
      * Get full decision matrix: array indexed by [mahasiswa_id][kriteria_id] = nilai
-     * Optimized: single JOIN query instead of N+1.
+     * LOGIKA MATEMATIKA SAW (Matriks Keputusan):
+     * Mengubah data flat (tabel biasa di database) menjadi bentuk Array Matriks matematika 2 dimensi.
+     * Barisnya adalah kumpulan mahasiswa, dan kolom-kolomnya berisi nilai setiap kriteria.
      */
     public function getMatriksKeputusan(): array
     {
@@ -45,6 +47,9 @@ class PenilaianModel extends Model
 
     /**
      * Upsert (insert or update) penilaian for a mahasiswa.
+     * FUNGSI PINTAR (UPSERT = Update + Insert):
+     * Cek data ke database. Jika nilai sebelumnya sudah pernah ada, lakukan UPDATE (timpa nilai).
+     * Namun jika ini pertama kali panitia mengisi nilainya, lakukan INSERT (entri baru).
      */
     public function upsert(int $mahasiswaId, int $kriteriaId, float $nilai): void
     {

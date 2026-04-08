@@ -45,7 +45,7 @@
     <div class="col-12 col-lg-8" data-aos="fade-up" data-aos-delay="100">
         <div class="glass-card p-4 h-100">
             <h5 class="mb-4 brand-text d-flex align-items-center gap-2">
-                <i class="fas fa-chart-column" style="color: var(--primary-color);"></i> Distribusi Nilai Preferensi
+                <i class="fas fa-chart-bar" style="color: var(--gold);"></i> Distribusi Nilai Preferensi
             </h5>
             <div style="height: 300px; width: 100%;">
                 <canvas id="preferensiChart"></canvas>
@@ -58,7 +58,7 @@
         <div class="glass-card p-0 h-100 overflow-hidden">
             <div class="p-4" style="border-bottom: 1px solid var(--border-color);">
                 <h5 class="mb-0 brand-text d-flex align-items-center gap-2">
-                    <i class="fas fa-trophy" style="color: var(--primary-color);"></i> Top 5 Mahasiswa Ranking
+                    <i class="fas fa-award" style="color: var(--gold);"></i> Top 5 Mahasiswa Ranking
                 </h5>
             </div>
             
@@ -115,6 +115,10 @@
             myChart.destroy();
         }
 
+        const gradientGold = ctx.createLinearGradient(0, 0, 0, 300);
+        gradientGold.addColorStop(0, 'rgba(184, 150, 78, 0.85)');
+        gradientGold.addColorStop(1, 'rgba(184, 150, 78, 0.1)');
+
         myChart = new Chart(ctx, {
             type: 'bar',
             data: {
@@ -122,11 +126,11 @@
                 datasets: [{
                     label: 'Jumlah Mahasiswa',
                     data: chartValues,
-                    backgroundColor: '#111111', // Black bars
-                    borderColor: '#111111',
+                    backgroundColor: gradientGold,
+                    borderColor: '#B8964E',
                     borderWidth: 1,
                     borderRadius: 0,
-                    barPercentage: 0.4
+                    barPercentage: 0.25
                 }]
             },
             options: {

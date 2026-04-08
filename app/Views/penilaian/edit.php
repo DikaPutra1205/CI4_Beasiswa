@@ -44,11 +44,13 @@
                                         </td>
                                         <td width="40%" class="py-3">
                                             <?php 
+                                                // Mengambil nilai apabila sebelumnya sudah pernah diisi di database
                                                 $val = isset($nilaiExist[$k['id']]) ? (float)$nilaiExist[$k['id']] : ''; 
                                                 
-                                                // If value is empty, try to auto-fill based on direct mapping from Mahasiswa core data to speed up entry.
-                                                // This is a smart auto-fill feature since we know the base columns match standard criteria.
-                                                // (This depends on the semantic mapping, but providing it manually via an input is standard).
+                                                // BLOK LOGIKA PENTING (AUTO-FILL):
+                                                // Jika nilai masih kosong, sistem akan mencoba menembak/mengisi data secara otomatis
+                                                // berdasarkan kemiripan nama algoritma dengan atribut yang sudah ada di profil dasar mahasiswa.
+                                                // Keuntungan: Mencegah kepanitiaan menginput ulang hal yang sama (seperti IPK/Tanggungan).
                                                 if ($val === '') {
                                                     $namaKritLower = strtolower($k['nama_kriteria']);
                                                     if (strpos($namaKritLower, 'ipk') !== false) {

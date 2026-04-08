@@ -20,7 +20,7 @@ class DashboardController extends BaseController
         $rataRataNilai  = $hasilModel->getAvgPreferensi();
 
         // 2. Data Top 5
-        $topRanking = $hasilModel->where('ranking <=', 5)->orderBy('ranking', 'ASC')->getRanking();
+        $topRanking = $hasilModel->getRanking(5);
 
         // 3. Data untuk Chart (Distribusi Nilai)
         $hasilAll = $hasilModel->findAll();

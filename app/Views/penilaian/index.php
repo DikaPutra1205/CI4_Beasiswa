@@ -31,21 +31,19 @@
     </div>
     
     <!-- Action Cards -->
-    <div class="col-12 col-md-6 d-flex align-items-center justify-content-md-end">
-        <div class="d-flex gap-3 w-100 justify-content-md-end">
-            <form action="<?= base_url('hasil/calculate') ?>" method="POST" id="form-calculate" class="w-100" style="max-width: 250px;">
-                <?= csrf_field() ?>
-                <button type="submit" class="btn btn-gradient-primary w-100 py-3 shadow-lg fs-5" <?= $summary['belum'] > 0 ? 'disabled' : '' ?>>
-                    <i class="fas fa-calculator me-2"></i> Hitung SAW
-                </button>
-            </form>
-        </div>
+    <div class="col-12 col-md-6 d-flex align-items-center justify-content-md-end mt-3 mt-md-0">
+        <form action="<?= base_url('hasil/calculate') ?>" method="POST" id="form-calculate" class="w-100" style="max-width: 250px;">
+            <?= csrf_field() ?>
+            <button type="submit" class="btn btn-gradient-primary w-100 pt-2 pb-2 d-flex justify-content-center align-items-center shadow-none" <?= $summary['belum'] > 0 ? 'disabled' : '' ?> style="font-size: 0.95rem; min-height: 44px;">
+                <i class="fas fa-calculator me-2"></i> Hitung SAW
+            </button>
+        </form>
     </div>
 </div>
 
 <div class="glass-card overflow-hidden" data-aos="fade-in" data-aos-delay="100">
     <div class="p-4 border-bottom d-flex align-items-center gap-2" style="border-color: var(--border-color) !important;">
-        <h5 class="mb-0 fw-bold text-primary"><i class="fas fa-th-list me-2"></i> Matriks Keputusan (X)</h5>
+        <h5 class="mb-0 fw-bold brand-text"><i class="fas fa-th-list me-2" style="color: var(--gold);"></i> Matriks Keputusan (X)</h5>
     </div>
     
     <div class="table-responsive">

@@ -11,6 +11,10 @@ class HasilController extends BaseController
 {
     public function index()
     {
+        // LOGIKA PENENTUAN KELULUSAN (HALAMAN HASIL):
+        // Fungsi ini bertugas memuat hasil akhir ranking dan memfilter siapa saja 
+        // mahasiswa yang statusnya "Lolos" berdasarkan pengaturan sistem. 
+        // Lolos dapat berbasis kuota / Top N (misal: ambil 5 terbaik) atau berbasis batas angka / Threshold.
         $hasilModel    = new HasilModel();
         $settingsModel = new SettingsModel();
         
@@ -98,6 +102,9 @@ class HasilController extends BaseController
 
     public function exportPdf()
     {
+        // FITUR EKSPOR KE PDF (Pembuatan Laporan):
+        // Menggunakan library pihak ketiga (DomPDF) untuk mengkonversi tampilan tabel HTML
+        // menjadi cetakan dokumen file PDF secara langsung (on-the-fly) agar dapat diarsip oleh panitia.
         // This will be mapped to DomPDF generation view
         $hasilModel    = new HasilModel();
         $settingsModel = new SettingsModel();
